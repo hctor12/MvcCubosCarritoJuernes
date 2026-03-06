@@ -1,0 +1,73 @@
+﻿@model List<Cubo>
+
+@{
+    List<int> ids = Context.Session.GetObject<List<int>>("IDSCUBOS");
+    List<Cubo> favoritos = memoryCache.Get<List<Cubo>>("FAVORITOS");
+}
+
+<div>
+    <a asp-action="Create">Create new</a>
+</div>
+
+@if(Model != null)
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var cubo in Model)
+    {
+     <div class="col">
+        <div class="card" style="width: 18rem;">
+            <img src="@cubo.imagen" class="card-img-top" alt="@cubo.nombre">
+            <div class="card-body">
+                <h5 class="card-title">@cubo.nombre</h5>
+                        <p class="card-text">@cubo.marca @cubo.modelo</p>
+                        <p class="card-text fw-bold">@cubo.precio €</p>
+                <a asp-controller="Cubos" asp-action="Details" asp-route-idcubo="@cubo.idCubo" class="btn btn-primary">Detalles</a>
+                        @if (favoritos == null)
+                        {
+                            <a asp-controller="Cubos" asp-action="Index"
+                               asp-route-idfavorito="@cubo.idCubo" class="btn btn-info">Favorito</a>
+                        }
+                        else
+                        {
+                            Cubo cuboFavorito = favoritos.Find(x => x.idCubo == cubo.idCubo);
+
+                            if (cuboFavorito == null)
+                            {
+                                <a asp-controller="Cubos" asp-action="Index"
+                                   asp-route-idfavorito="@cubo.idCubo" class="btn btn-info">Favorito</a>
+                            }
+                            else
+                            {
+                                <img src="/images/ok.png" style="width: 40px; height: 40px" />
+                            }
+                        }
+
+                        @if (ids == null)
+                        {
+                            <a
+                               asp-action="Index" class="btn btn-light"
+                               asp-route-idcubo="@cubo.idCubo">
+                                Almacenar cubo
+                            </a>
+                        }
+                        else
+                        {
+                            if (ids.Contains(cubo.idCubo))
+                            {
+                                <img src="/images/ok.png" style="width: 40px; height: 40px" />
+                            }
+                            else
+                            {
+                                <a
+                                   asp-action="Index" class="btn btn-light"
+                                   asp-route-idcubo="@cubo.idCubo">
+                                    Almacenar cubo
+                                </a>
+                            }
+                        }
+            </div>
+        </div>
+            </div>
+    }
+    </div>
+}

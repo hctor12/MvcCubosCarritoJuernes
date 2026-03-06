@@ -1,0 +1,64 @@
+﻿@model List<Cubo>
+
+<h1 style="color:darkred">
+    Carrito
+</h1>
+
+<p>
+    <a asp-controller="Cubos"
+       asp-action="Index">
+        Volver a cubos
+    </a>
+</p>
+
+@if (Context.Session.GetString("IDSCUBOS") == null)
+{
+    <h1 style="color:red">
+        No existen cubos en Session
+    </h1>
+}
+
+
+@if (Model != null)
+{
+    <table class="table table-warning">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Modelo</th>
+                <th>Marca</th>
+                <th>Precio</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.idCubo</td>
+                    <td>@item.nombre</td>
+                    <td>@item.modelo</td>
+                    <td>@item.marca</td>
+                    <td>@item.precio €</td>
+                    <td>
+                        <a asp-controller="Cubos" asp-action="Carrito" asp-route-ideliminar="@item.idCubo">Eliminar del Carrito</a>
+                    </td>
+                    <td></td>
+                </tr>
+            }
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="fw-bold">Total: @Model.Sum(z=> z.precio) €</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary" asp-action="Comprar">Comprar</a>
+}
